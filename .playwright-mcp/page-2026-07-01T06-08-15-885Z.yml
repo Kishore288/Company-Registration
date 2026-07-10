@@ -1,0 +1,395 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic:
+      - banner [ref=e68]:
+        - generic [ref=e72]:
+          - button [ref=e73] [cursor=pointer]
+          - generic [ref=e75]:
+            - button [ref=e76] [cursor=pointer]:
+              - img [ref=e78]: search
+            - combobox "Search" [ref=e79]
+          - navigation [ref=e80]:
+            - list [ref=e81]:
+              - listitem [ref=e82] [cursor=pointer]:
+                - link "" [ref=e83]:
+                  - /url: javascript:void(0)
+                  - generic [ref=e84]: 
+              - listitem [ref=e85] [cursor=pointer]:
+                - link "" [ref=e86]:
+                  - /url: javascript:void(0)
+                  - generic [ref=e87]: 
+              - text:  
+              - listitem [ref=e88]:
+                - link "" [ref=e89] [cursor=pointer]:
+                  - /url: javascript:void(0)
+                  - generic [ref=e90]: 
+              - listitem [ref=e91] [cursor=pointer]:
+                - paragraph [ref=e92]:
+                  - generic [ref=e93]: 
+                  - generic [ref=e94]: ADMIN
+                - text:  
+      - complementary [ref=e95]:
+        - list [ref=e99]:
+          - region "scrollable content" [ref=e107]:
+            - list [ref=e109]:
+              - listitem [ref=e110]:
+                - link "" [ref=e111] [cursor=pointer]:
+                  - /url: "#/general/maindashboard"
+                  - generic [ref=e112]: 
+              - listitem [ref=e113]:
+                - generic [ref=e115] [cursor=pointer]: 
+              - listitem [ref=e116]:
+                - generic [ref=e118] [cursor=pointer]: 
+              - listitem [ref=e119]:
+                - generic [ref=e121] [cursor=pointer]: 
+              - listitem [ref=e122]:
+                - generic [ref=e124] [cursor=pointer]: 
+              - listitem [ref=e125]:
+                - generic [ref=e127] [cursor=pointer]: 
+              - listitem [ref=e128]:
+                - generic [ref=e130] [cursor=pointer]: 
+              - listitem [ref=e131]:
+                - generic [ref=e133] [cursor=pointer]: 
+              - listitem [ref=e134]:
+                - generic [ref=e136] [cursor=pointer]: 
+              - listitem [ref=e137]:
+                - generic [ref=e139] [cursor=pointer]: 
+              - listitem [ref=e140]:
+                - generic [ref=e142] [cursor=pointer]: 
+              - listitem [ref=e143]:
+                - generic [ref=e145] [cursor=pointer]: 
+              - listitem [ref=e146]:
+                - generic [ref=e148] [cursor=pointer]: 
+              - listitem [ref=e149]:
+                - link "" [ref=e150] [cursor=pointer]:
+                  - /url: "#/general/reports/report-list"
+                  - generic [ref=e151]: 
+              - listitem [ref=e152]:
+                - generic [ref=e154] [cursor=pointer]: 
+              - listitem [ref=e155]:
+                - generic [ref=e157] [cursor=pointer]: 
+    - generic [ref=e159]:
+      - generic [ref=e160]:
+        - generic [ref=e165]:
+          - heading "Good Day ADMIN! 🎉" [level=5] [ref=e166]
+          - paragraph [ref=e167]:
+            - text: Here's Glimpse of
+            - text: What's Happening in your profile
+          - heading [level=4]
+          - img "view sales" [ref=e170]
+        - generic [ref=e175]:
+          - generic [ref=e180] [cursor=pointer]:
+            - combobox "Select Period Days" [ref=e181]:
+              - generic [ref=e184]: Days
+            - generic:
+              - generic: Select Period *
+          - generic [ref=e190]:
+            - generic [ref=e191]:
+              - textbox "Range From" [ref=e192]:
+                - /placeholder: Choose date'
+                - text: 01/07/2025
+              - generic:
+                - generic: Range From *
+            - button "Open calendar" [ref=e195] [cursor=pointer]:
+              - img [ref=e197]
+          - generic [ref=e202]:
+            - generic [ref=e203]:
+              - textbox "Range to" [ref=e204]:
+                - /placeholder: common.choosedate
+                - text: 01/07/2026
+              - generic:
+                - generic: Range to *
+            - button "Open calendar" [ref=e207] [cursor=pointer]:
+              - img [ref=e209]
+          - generic [ref=e215]:
+            - generic [ref=e216]:
+              - combobox "Search Class" [ref=e217]: ALL
+              - generic:
+                - generic: Search Class
+            - img [ref=e220]: keyboard_arrow_down
+          - button "Search" [ref=e223] [cursor=pointer]
+      - generic [ref=e224]:
+        - generic [ref=e228]:
+          - generic [ref=e229]:
+            - heading "Total Policy Issued" [level=3] [ref=e231]
+            - generic [ref=e232]: "4541"
+          - generic [ref=e236]: 
+        - generic [ref=e240]:
+          - generic [ref=e241]:
+            - heading "Total Premium" [level=3] [ref=e243]
+            - generic [ref=e244]: MMK 24,924,887,239.92
+          - generic [ref=e248]: 
+        - generic [ref=e252]:
+          - generic [ref=e253]:
+            - heading "Total Quotation" [level=3] [ref=e255]
+            - generic [ref=e256]: "585"
+          - generic [ref=e260]: 
+        - generic [ref=e264]:
+          - generic [ref=e265]:
+            - heading "Total Cancellation" [level=3] [ref=e267]
+            - generic [ref=e268]: "276"
+          - generic [ref=e272]: 
+      - generic [ref=e273]:
+        - generic [ref=e276]:
+          - heading "Policy vs Claim" [level=4] [ref=e277]
+          - img [ref=e281]:
+            - generic [ref=e283]:
+              - generic [ref=e284] [cursor=pointer]:
+                - generic [ref=e285]:
+                  - img
+                - generic [ref=e286]: Policy
+              - generic [ref=e287] [cursor=pointer]:
+                - generic [ref=e288]:
+                  - img
+                - generic [ref=e289]: Claim
+            - generic [ref=e291]:
+              - generic "1200" [ref=e292]
+              - generic "1000" [ref=e293]
+              - generic "800" [ref=e294]
+              - generic "600" [ref=e295]
+              - generic "400" [ref=e296]
+              - generic "200" [ref=e297]
+              - generic "0" [ref=e298]
+            - generic [ref=e305]:
+              - generic "Jan" [ref=e306]
+              - generic "Feb" [ref=e307]
+              - generic "Mar" [ref=e308]
+              - generic "Apr" [ref=e309]
+              - generic "May" [ref=e310]
+              - generic "Jun" [ref=e311]
+              - generic "Jul" [ref=e312]
+              - generic "Aug" [ref=e313]
+              - generic "Sep" [ref=e314]
+              - generic "Oct" [ref=e315]
+              - generic "Nov" [ref=e316]
+              - generic "Dec" [ref=e317]
+        - generic [ref=e318]:
+          - generic [ref=e319]:
+            - generic [ref=e322]:
+              - heading "Quote vs Conversion" [level=4] [ref=e323]
+              - img [ref=e328]:
+                - generic [ref=e330]:
+                  - generic [ref=e331] [cursor=pointer]:
+                    - generic [ref=e332]:
+                      - img
+                    - generic [ref=e333]: "Quote: 585"
+                  - generic [ref=e334] [cursor=pointer]:
+                    - generic [ref=e335]:
+                      - img
+                    - generic [ref=e336]: "Conversion: 6827"
+            - generic [ref=e351]:
+              - heading "Renewed vs Lapsed" [level=4] [ref=e352]
+              - img [ref=e357]:
+                - generic [ref=e359]:
+                  - generic [ref=e360] [cursor=pointer]:
+                    - generic [ref=e361]:
+                      - img
+                    - generic [ref=e362]: "Renewed: 60"
+                  - generic [ref=e363] [cursor=pointer]:
+                    - generic [ref=e364]:
+                      - img
+                    - generic [ref=e365]: "Lapsed: 909"
+                - generic [ref=e375]:
+                  - generic: Total
+                  - generic: "969"
+          - generic [ref=e381]:
+            - generic [ref=e383]:
+              - heading "Coverage Type" [level=4] [ref=e384]
+              - text: Motor
+            - generic [ref=e385]:
+              - generic [ref=e387]:
+                - text: Comprehensive
+                - heading "0" [level=5] [ref=e388]
+              - generic [ref=e390]:
+                - text: 3rd-Party
+                - heading "0" [level=5] [ref=e391]
+      - generic [ref=e392]:
+        - generic [ref=e395]:
+          - heading "Payment Frequency" [level=4] [ref=e396]
+          - img [ref=e401]:
+            - generic [ref=e403]:
+              - generic [ref=e404] [cursor=pointer]:
+                - generic [ref=e405]:
+                  - img
+                - generic [ref=e406]: Monthly
+              - generic [ref=e407] [cursor=pointer]:
+                - generic [ref=e408]:
+                  - img
+                - generic [ref=e409]: Quaterly
+              - generic [ref=e410] [cursor=pointer]:
+                - generic [ref=e411]:
+                  - img
+                - generic [ref=e412]: Half Yearly
+              - generic [ref=e413] [cursor=pointer]:
+                - generic [ref=e414]:
+                  - img
+                - generic [ref=e415]: Yearly
+            - generic [ref=e420]:
+              - generic:
+                - generic: 100%
+        - generic [ref=e425]:
+          - heading "New Business vs Renewal vs Endorsement" [level=4] [ref=e426]
+          - img [ref=e430]:
+            - generic [ref=e432]:
+              - generic [ref=e433] [cursor=pointer]:
+                - generic [ref=e434]:
+                  - img
+                - generic [ref=e435]: New Business
+              - generic [ref=e436] [cursor=pointer]:
+                - generic [ref=e437]:
+                  - img
+                - generic [ref=e438]: Renewal
+              - generic [ref=e439] [cursor=pointer]:
+                - generic [ref=e440]:
+                  - img
+                - generic [ref=e441]: Endorsement
+            - generic [ref=e443]:
+              - generic "1000" [ref=e444]
+              - generic "800" [ref=e445]
+              - generic "600" [ref=e446]
+              - generic "400" [ref=e447]
+              - generic "200" [ref=e448]
+              - generic "0" [ref=e449]
+            - generic [ref=e457]:
+              - generic "JAN" [ref=e458]
+              - generic "FEB" [ref=e459]
+              - generic "MAR" [ref=e460]
+              - generic "APR" [ref=e461]
+              - generic "MAY" [ref=e462]
+              - generic "JUN" [ref=e463]
+              - generic "JUL" [ref=e464]
+              - generic "AUG" [ref=e465]
+              - generic "SEP" [ref=e466]
+              - generic "OCT" [ref=e467]
+              - generic "NOV" [ref=e468]
+              - generic "DEC" [ref=e469]
+      - generic [ref=e470]:
+        - generic [ref=e473]:
+          - heading "Month Wise Product Count" [level=4] [ref=e474]
+          - tablist [ref=e475]:
+            - tab " Motor" [selected] [ref=e476] [cursor=pointer]:
+              - generic [ref=e478]: 
+              - heading "Motor" [level=5] [ref=e479]
+            - tab " Fire" [selected] [ref=e480] [cursor=pointer]:
+              - generic [ref=e482]: 
+              - heading "Fire" [level=5] [ref=e483]
+            - tab " PA" [selected] [ref=e484] [cursor=pointer]:
+              - generic [ref=e486]: 
+              - heading "PA" [level=5] [ref=e487]
+            - tab " Marine" [selected] [ref=e488] [cursor=pointer]:
+              - generic [ref=e490]: 
+              - heading "Marine" [level=5] [ref=e491]
+            - tab " Engineering" [selected] [ref=e492] [cursor=pointer]:
+              - generic [ref=e494]: 
+              - heading "Engineering" [level=5] [ref=e495]
+            - tab " Others" [selected] [ref=e496] [cursor=pointer]:
+              - generic [ref=e498]: 
+              - heading "Others" [level=5] [ref=e499]
+          - img [ref=e503]:
+            - generic [ref=e506]:
+              - generic "800" [ref=e507]
+              - generic "600" [ref=e508]
+              - generic "400" [ref=e509]
+              - generic "200" [ref=e510]
+              - generic "0" [ref=e511]
+            - generic [ref=e512]:
+              - generic [ref=e514]:
+                - generic:
+                  - generic:
+                    - generic: "123"
+                  - generic:
+                    - generic: "55"
+                  - generic:
+                    - generic: "359"
+                  - generic:
+                    - generic: "218"
+                  - generic:
+                    - generic: "268"
+                  - generic:
+                    - generic: "760"
+                  - generic:
+                    - generic: "76"
+                  - generic:
+                    - generic: "2"
+                  - generic:
+                    - generic: "1"
+                  - generic:
+                    - generic: "0"
+                  - generic:
+                    - generic: "72"
+                  - generic:
+                    - generic: "224"
+              - generic [ref=e516]:
+                - generic "JAN" [ref=e517]
+                - generic "FEB" [ref=e518]
+                - generic "MAR" [ref=e519]
+                - generic "APR" [ref=e520]
+                - generic "MAY" [ref=e521]
+                - generic "JUN" [ref=e522]
+                - generic "JUL" [ref=e523]
+                - generic "AUG" [ref=e524]
+                - generic "SEP" [ref=e525]
+                - generic "OCT" [ref=e526]
+                - generic "NOV" [ref=e527]
+                - generic "DEC" [ref=e528]
+        - generic [ref=e532]:
+          - heading "Top 10 Endorsements" [level=4] [ref=e533]
+          - table [ref=e536]:
+            - rowgroup [ref=e537]:
+              - row "Endorsement Type Count Class Product" [ref=e538]:
+                - columnheader "Endorsement Type" [ref=e539]
+                - columnheader "Count" [ref=e540]
+                - columnheader "Class" [ref=e541]
+                - columnheader "Product" [ref=e542]
+            - rowgroup [ref=e543]:
+              - row "Sum Insured 173 Motor Motor Vehicle Insurance" [ref=e544]:
+                - cell "Sum Insured" [ref=e545]
+                - cell "173" [ref=e546]
+                - cell "Motor" [ref=e547]
+                - cell "Motor Vehicle Insurance" [ref=e548]
+              - row "Change in Multi Location Details 173 Fire Fire & Allied Perils" [ref=e549]:
+                - cell "Change in Multi Location Details" [ref=e550]
+                - cell "173" [ref=e551]
+                - cell "Fire" [ref=e552]
+                - cell "Fire & Allied Perils" [ref=e553]
+              - row "Insurable Items 130 Fire Fire & Allied Perils" [ref=e554]:
+                - cell "Insurable Items" [ref=e555]
+                - cell "130" [ref=e556]
+                - cell "Fire" [ref=e557]
+                - cell "Fire & Allied Perils" [ref=e558]
+              - row "Change Policy Holder(Relative, Loan, HP, etc.) 75 Motor Motor Vehicle Insurance" [ref=e559]:
+                - cell "Change Policy Holder(Relative, Loan, HP, etc.)" [ref=e560]
+                - cell "75" [ref=e561]
+                - cell "Motor" [ref=e562]
+                - cell "Motor Vehicle Insurance" [ref=e563]
+              - row "Fire Stock Declaration 57 Fire Fire & Allied Perils" [ref=e564]:
+                - cell "Fire Stock Declaration" [ref=e565]
+                - cell "57" [ref=e566]
+                - cell "Fire" [ref=e567]
+                - cell "Fire & Allied Perils" [ref=e568]
+              - row "Addition / Deletion Of Covers 56 Motor Motor Vehicle Insurance" [ref=e569]:
+                - cell "Addition / Deletion Of Covers" [ref=e570]
+                - cell "56" [ref=e571]
+                - cell "Motor" [ref=e572]
+                - cell "Motor Vehicle Insurance" [ref=e573]
+              - row "Perils 52 Fire Fire & Allied Perils" [ref=e574]:
+                - cell "Perils" [ref=e575]
+                - cell "52" [ref=e576]
+                - cell "Fire" [ref=e577]
+                - cell "Fire & Allied Perils" [ref=e578]
+              - row "Vehicle Change 49 Motor Motor Vehicle Insurance" [ref=e579]:
+                - cell "Vehicle Change" [ref=e580]
+                - cell "49" [ref=e581]
+                - cell "Motor" [ref=e582]
+                - cell "Motor Vehicle Insurance" [ref=e583]
+              - row "Change in Vehicle Details 40 Motor Motor Vehicle Insurance" [ref=e584]:
+                - cell "Change in Vehicle Details" [ref=e585]
+                - cell "40" [ref=e586]
+                - cell "Motor" [ref=e587]
+                - cell "Motor Vehicle Insurance" [ref=e588]
+              - row "Floor 28 Fire Fire & Allied Perils" [ref=e589]:
+                - cell "Floor" [ref=e590]
+                - cell "28" [ref=e591]
+                - cell "Fire" [ref=e592]
+                - cell "Fire & Allied Perils" [ref=e593]
+  - img

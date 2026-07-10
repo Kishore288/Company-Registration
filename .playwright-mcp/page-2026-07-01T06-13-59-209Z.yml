@@ -1,0 +1,38 @@
+- generic [ref=e18]:
+  - generic [ref=e25]:
+    - img [ref=e27]
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - button "Slide 1" [ref=e30] [cursor=pointer]
+        - button "Slide 2" [ref=e31] [cursor=pointer]
+        - button "Slide 3" [ref=e32] [cursor=pointer]
+      - generic [ref=e33]:
+        - paragraph [ref=e35]: Driving less? Save upto 30% with the "Pay as you drive" benefit!
+        - paragraph [ref=e67]: "\"An All-in-One Travel & Personal Accident Plan that provides the benefits when travelling abroad!\""
+  - generic [ref=e37]:
+    - generic [ref=e38]:
+      - heading "Welcome Back !" [level=3] [ref=e39]
+      - generic [ref=e40]: Sign in to continue with KBZMS
+    - generic [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e44]: Username
+        - textbox "Username" [ref=e45]:
+          - /placeholder: Enter username
+      - generic [ref=e46]:
+        - generic [ref=e47]: Forgot password?
+        - generic [ref=e48]: Password
+        - generic [ref=e49]:
+          - textbox "Password" [ref=e50]:
+            - /placeholder: Enter password
+          - button [ref=e51] [cursor=pointer]:
+            - img [ref=e52]
+      - generic [ref=e55]:
+        - generic [ref=e58] [cursor=pointer]:
+          - checkbox [checked] [ref=e59]
+          - generic:
+            - img
+        - generic [ref=e60]:
+          - text: I agree to the
+          - generic [ref=e61] [cursor=pointer]: Terms of Service and Privacy Policies
+          - text: of KBZMS
+      - button "Sign In" [ref=e64] [cursor=pointer]: Sign In

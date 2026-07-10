@@ -1,0 +1,71 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic:
+      - banner [ref=e68]:
+        - generic [ref=e72]:
+          - button [ref=e73] [cursor=pointer]
+          - generic [ref=e75]:
+            - button [ref=e76] [cursor=pointer]:
+              - img [ref=e78]: search
+            - combobox "Search" [ref=e79]
+          - navigation [ref=e80]:
+            - list [ref=e81]:
+              - listitem [ref=e82] [cursor=pointer]:
+                - link "" [ref=e83]:
+                  - /url: javascript:void(0)
+                  - generic [ref=e84]: 
+              - listitem [ref=e85] [cursor=pointer]:
+                - link "" [ref=e86]:
+                  - /url: javascript:void(0)
+                  - generic [ref=e87]: 
+              - text:  
+              - listitem [ref=e88]:
+                - link "" [ref=e89] [cursor=pointer]:
+                  - /url: javascript:void(0)
+                  - generic [ref=e90]: 
+              - listitem [ref=e91] [cursor=pointer]:
+                - paragraph [ref=e92]:
+                  - generic [ref=e93]: 
+                  - generic [ref=e94]: ADMIN
+                - text:  
+      - complementary [ref=e95]:
+        - list [ref=e99]:
+          - region "scrollable content" [ref=e107]:
+            - list [ref=e109]:
+              - listitem [ref=e110]:
+                - link "" [ref=e111] [cursor=pointer]:
+                  - /url: "#/general/maindashboard"
+                  - generic [ref=e112]: 
+              - listitem [ref=e113]:
+                - generic [ref=e115] [cursor=pointer]: 
+              - listitem [ref=e116]:
+                - generic [ref=e118] [cursor=pointer]: 
+              - listitem [ref=e119]:
+                - generic [ref=e121] [cursor=pointer]: 
+              - listitem [ref=e122]:
+                - generic [ref=e124] [cursor=pointer]: 
+              - listitem [ref=e125]:
+                - generic [ref=e127] [cursor=pointer]: 
+              - listitem [ref=e128]:
+                - generic [ref=e130] [cursor=pointer]: 
+              - listitem [ref=e131]:
+                - generic [ref=e133] [cursor=pointer]: 
+              - listitem [ref=e134]:
+                - generic [ref=e136] [cursor=pointer]: 
+              - listitem [ref=e137]:
+                - generic [ref=e139] [cursor=pointer]: 
+              - listitem [ref=e140]:
+                - generic [ref=e142] [cursor=pointer]: 
+              - listitem [ref=e143]:
+                - generic [ref=e145] [cursor=pointer]: 
+              - listitem [ref=e146]:
+                - generic [ref=e148] [cursor=pointer]: 
+              - listitem [ref=e149]:
+                - link "" [ref=e150] [cursor=pointer]:
+                  - /url: "#/general/reports/report-list"
+                  - generic [ref=e151]: 
+              - listitem [ref=e152]:
+                - generic [ref=e154] [cursor=pointer]: 
+              - listitem [ref=e155]:
+                - generic [ref=e157] [cursor=pointer]: 
+  - img

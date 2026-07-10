@@ -1,0 +1,38 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e945]:
+    - generic [ref=e952]:
+      - img [ref=e954]
+      - generic [ref=e955]:
+        - generic [ref=e956]:
+          - button "Slide 1" [ref=e957] [cursor=pointer]
+          - button "Slide 2" [ref=e958] [cursor=pointer]
+          - button "Slide 3" [ref=e959] [cursor=pointer]
+        - paragraph [ref=e962]: Driving less? Save upto 30% with the "Pay as you drive" benefit!
+    - generic [ref=e964]:
+      - generic [ref=e965]:
+        - heading "Welcome Back !" [level=3] [ref=e966]
+        - generic [ref=e967]: Sign in to continue with KBZMS
+      - generic [ref=e969]:
+        - generic [ref=e970]:
+          - generic [ref=e971]: Username
+          - textbox "Username" [ref=e972]:
+            - /placeholder: Enter username
+        - generic [ref=e973]:
+          - generic [ref=e974]: Forgot password?
+          - generic [ref=e975]: Password
+          - generic [ref=e976]:
+            - textbox "Password" [ref=e977]:
+              - /placeholder: Enter password
+            - button [ref=e978] [cursor=pointer]:
+              - generic [ref=e979]: 
+        - generic [ref=e981]:
+          - generic [ref=e984] [cursor=pointer]:
+            - checkbox [checked] [ref=e985]
+            - generic:
+              - img
+          - generic [ref=e986]:
+            - text: I agree to the
+            - generic [ref=e987] [cursor=pointer]: Terms of Service and Privacy Policies
+            - text: of KBZMS
+        - button "Sign In" [ref=e990] [cursor=pointer]: Sign In
+  - img

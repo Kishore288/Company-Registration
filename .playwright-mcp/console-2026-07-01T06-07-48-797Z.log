@@ -1,0 +1,2 @@
+[   24109ms] [ERROR] Notification Topic list is empty @ https://kcisuatlocal.kbzms.com/main.3194c7f190ea109f.js:0
+[   26293ms] [ERROR] WebSocket connection to 'wss://kcisuat.kbzms.com/nsuregeneral/websocket' failed: Error during WebSocket handshake: Unexpected response code: 403 @ https://kcisuatlocal.kbzms.com/main.3194c7f190ea109f.js:0
