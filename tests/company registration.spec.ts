@@ -2,6 +2,7 @@ import { test, expect, Page } from '@playwright/test';
 import { CONFIG } from './testdata';
 import { loadCredentials, appendRunResult } from './excelhelper';
 import { buildCompanyTestData } from './datagenerator';
+import { savePassScreenshot, saveFailScreenshot, fillField, clickField } from './screenshothelper';
 
 /**
  * End-to-end test: creates a new Company record in KBZMS with unique,
@@ -11,41 +12,55 @@ import { buildCompanyTestData } from './datagenerator';
 test('Create new company registration and capture generated Company Code', async ({ page }) => {
   test.setTimeout(CONFIG.TEST_TIMEOUT_MS);
 
-  const credentials = loadCredentials(CONFIG.EXCEL_PATH, CONFIG.SHEET_NAME);
-  const testData = buildCompanyTestData();
+  try {
+    const credentials = loadCredentials(CONFIG.EXCEL_PATH, CONFIG.SHEET_NAME);
+    const testData = buildCompanyTestData();
 
-  await test.step('Log in', async () => {
-    await login(page, credentials.url, credentials.userName, credentials.password);
-  });
+    await test.step('Log in', async () => {
+      await login(page, credentials.url, credentials.userName, credentials.password);
+    });
 
-  await test.step('Navigate to Company Master → New Registration', async () => {
-    await navigateToNewCompanyForm(page);
-  });
+    await test.step('Navigate to Company Master → New Registration', async () => {
+      await navigateToNewCompanyForm(page);
+    });
 
-  await test.step('Fill company details and save contact info', async () => {
-    await fillCompanyDetails(page, testData);
-  });
+    await test.step('Fill company details and save contact info', async () => {
+      await fillCompanyDetails(page, testData);
+    });
 
-  await test.step('Fill address details and save', async () => {
-    await fillAddressDetails(page, credentials.township, testData.street);
-  });
+    await test.step('Fill address details and save', async () => {
+      await fillAddressDetails(page, credentials.township, testData.street);
+    });
 
-  await test.step('Final save of the registration form', async () => {
-    await clickVisibleSaveButton(page);
-  });
+    await test.step('Screenshot before final save', async () => {
+      await savePassScreenshot(page, 'before_final_save');
+    });
 
-  console.log('Generated test data:', testData);
+    await test.step('Final save of the registration form', async () => {
+      await clickVisibleSaveButton(page);
+    });
 
-  const companyCode = await test.step('Search Company Master and capture Company Code', async () => {
-    return searchAndGetCompanyCode(page, testData.companyName);
-  });
+    console.log('Generated test data:', testData);
 
-  await test.step('Persist result to Excel', async () => {
-    if (!companyCode) {
-      throw new Error('Company Code was not found after search — cannot write result to Excel.');
-    }
-    appendRunResult(CONFIG.EXCEL_PATH, CONFIG.SHEET_NAME, testData.companyName, companyCode);
-  });
+    const companyCode = await test.step('Search Company Master and capture Company Code', async () => {
+      return searchAndGetCompanyCode(page, testData.companyName);
+    });
+
+    await test.step('Persist result to Excel', async () => {
+      if (!companyCode) {
+        await saveFailScreenshot(page, 'company_code_not_found');
+        throw new Error('Company Code was not found after search — cannot write result to Excel.');
+      }
+      appendRunResult(CONFIG.EXCEL_PATH, CONFIG.SHEET_NAME, testData.companyName, companyCode);
+    });
+
+    await savePassScreenshot(page, 'test_completed_success');
+  } catch (err) {
+    // Safety net: catches any failure not already covered by a granular
+    // fillField/clickField screenshot below.
+    await saveFailScreenshot(page, 'test_failed');
+    throw err;
+  }
 });
 
 // ─────────────────────────────────────────────────────────────
@@ -54,56 +69,92 @@ test('Create new company registration and capture generated Company Code', async
 
 async function login(page: Page, url: string, userName: string, password: string) {
   await page.goto(url);
-  await page.getByRole('textbox', { name: 'Username' }).fill(userName);
-  await page.getByRole('textbox', { name: 'Password' }).fill(password);
-  await page.getByRole('button', { name: 'Sign In' }).click();
+  await fillField(page, page.getByRole('textbox', { name: 'Username' }), userName, 'Username');
+  await fillField(page, page.getByRole('textbox', { name: 'Password' }), password, 'Password');
+  await clickField(page, page.getByRole('button', { name: 'Sign In' }), 'Sign In button');
 }
 
 async function navigateToNewCompanyForm(page: Page) {
-  await page.getByRole('combobox', { name: 'Search' }).fill('custom');
-  await page.getByText('Registration > Customer/Company', { exact: true }).click();
-  await page.getByText('Company Master').click();
+  await fillField(page, page.getByRole('combobox', { name: 'Search' }), 'custom', 'Search combobox');
+  await clickField(
+    page,
+    page.getByText('Registration > Customer/Company', { exact: true }),
+    'Registration > Customer/Company menu item'
+  );
+  await clickField(page, page.getByText('Company Master'), 'Company Master menu item');
 
-  await page.getByRole('button', { name: 'Click for New Registration ' }).click();
-  await page.getByRole('menuitem', { name: 'Company' }).click();
+  await clickField(
+    page,
+    page.getByRole('button', { name: 'Click for New Registration ' }),
+    'Click for New Registration button'
+  );
+  await clickField(page, page.getByRole('menuitem', { name: 'Company' }), 'Company menu item');
 }
 
 async function fillCompanyDetails(
   page: Page,
   data: { companyBranch: string; companyName: string; dicaNo: string; mobileNo: string }
 ) {
-  await page.getByRole('textbox', { name: 'Company Branch' }).fill(data.companyBranch);
-  await page.getByRole('textbox', { name: 'Company Name' }).fill(data.companyName);
-  await page.getByRole('textbox', { name: 'DICA No.' }).fill(data.dicaNo);
+  await fillField(
+    page,
+    page.getByRole('textbox', { name: 'Company Branch' }),
+    data.companyBranch,
+    'Company Branch'
+  );
+  await fillField(
+    page,
+    page.getByRole('textbox', { name: 'Company Name' }),
+    data.companyName,
+    'Company Name'
+  );
+  await fillField(page, page.getByRole('textbox', { name: 'DICA No.' }), data.dicaNo, 'DICA No.');
 
-  await page.getByRole('combobox', { name: 'Company Type' }).click();
-  await page.getByText('PRIVATE COMPANIES (02)').click();
+  await clickField(page, page.getByRole('combobox', { name: 'Company Type' }), 'Company Type combobox');
+  await clickField(page, page.getByText('PRIVATE COMPANIES (02)'), 'PRIVATE COMPANIES (02) option');
 
-  await page.getByRole('combobox', { name: 'Contact Code' }).click();
-  await page.getByText('(Phone No)', { exact: true }).click();
+  await clickField(page, page.getByRole('combobox', { name: 'Contact Code' }), 'Contact Code combobox');
+  await clickField(page, page.getByText('(Phone No)', { exact: true }), '(Phone No) option');
 
-  await page.getByRole('textbox', { name: 'Contact Value' }).fill(data.mobileNo);
+  await fillField(
+    page,
+    page.getByRole('textbox', { name: 'Contact Value' }),
+    data.mobileNo,
+    'Contact Value'
+  );
 
-  await page.getByLabel('Contact Details').getByRole('button', { name: 'Save' }).click();
+  await clickField(
+    page,
+    page.getByLabel('Contact Details').getByRole('button', { name: 'Save' }),
+    'Contact Details Save button'
+  );
 }
 
 async function fillAddressDetails(page: Page, township: string, street: string) {
-  await page.getByRole('textbox', { name: 'Street' }).fill(street);
+  await fillField(page, page.getByRole('textbox', { name: 'Street' }), street, 'Street');
 
-  await page.getByRole('combobox', { name: 'Country' }).click();
-  await page.getByRole('option', { name: 'MYANMAR' }).click();
+  await clickField(page, page.getByRole('combobox', { name: 'Country' }), 'Country combobox');
+  await clickField(page, page.getByRole('option', { name: 'MYANMAR' }), 'MYANMAR option');
 
   const townshipInput = page.locator("mat-form-field:has-text('Township') input");
-  await townshipInput.click();
-  await townshipInput.fill(township);
+  await clickField(page, townshipInput, 'Township input');
+  await fillField(page, townshipInput, township, 'Township');
 
   // Wait for the autocomplete panel to populate, then select the first suggestion.
-  await page.waitForTimeout(5000);
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
-  await page.waitForTimeout(5000);
+  try {
+    await page.waitForTimeout(5000);
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(5000);
+  } catch (err) {
+    await saveFailScreenshot(page, 'township_autocomplete_selection', townshipInput);
+    throw new Error(`Failed to select township autocomplete suggestion: ${(err as Error).message}`);
+  }
 
-  await page.getByLabel('Address').getByRole('button', { name: 'Save' }).click();
+  await clickField(
+    page,
+    page.getByLabel('Address').getByRole('button', { name: 'Save' }),
+    'Address Save button'
+  );
   await page.waitForTimeout(5000);
 }
 
@@ -119,25 +170,31 @@ async function clickVisibleSaveButton(page: Page) {
   for (let i = 0; i < count; i++) {
     const button = saveButtons.nth(i);
     if (await button.isVisible()) {
-      await button.click();
+      await clickField(page, button, 'Final Save button');
       return;
     }
   }
 
+  await saveFailScreenshot(page, 'no_visible_save_button');
   throw new Error('No visible Save button found.');
 }
 
 async function searchAndGetCompanyCode(page: Page, companyName: string): Promise<string | undefined> {
-  await page.getByRole('tab', { name: 'Company Master' }).click();
+  await clickField(page, page.getByRole('tab', { name: 'Company Master' }), 'Company Master tab');
 
-  await page.getByRole('textbox', { name: 'Search' }).fill(companyName);
-  await page.locator('button[mattooltip="Search"]').click();
+  await fillField(page, page.getByRole('textbox', { name: 'Search' }), companyName, 'Search textbox');
+  await clickField(page, page.locator('button[mattooltip="Search"]'), 'Search button');
 
   const companyCodeCell = page
     .locator('td.mat-column-companyCode span.fixed-width')
     .first();
 
-  await expect(companyCodeCell).toBeVisible({ timeout: 15000 });
+  try {
+    await expect(companyCodeCell).toBeVisible({ timeout: 15000 });
+  } catch (err) {
+    await saveFailScreenshot(page, 'company_code_cell_not_visible', companyCodeCell);
+    throw new Error(`Company Code cell was not visible after search: ${(err as Error).message}`);
+  }
 
   return (await companyCodeCell.textContent())?.trim();
 }

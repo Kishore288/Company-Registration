@@ -6,7 +6,8 @@ test('logs in with visible credentials and completes checkout', async ({ page })
   const usernameText = await page.locator('[data-test="login-credentials"]').innerText();
   const passwordText = await page.locator('[data-test="login-password"]').innerText();
   const username = usernameText.split('\n').find(line => line.trim() === 'standard_user');
-  const password = passwordText.split('\n').at(-1)?.trim();
+const passwordLines = passwordText.split('\n');
+const password = passwordLines[passwordLines.length - 1].trim();
 
   expect(username, 'standard_user should be listed on the login page').toBeTruthy();
   expect(password, 'password should be listed on the login page').toBe('secret_sauce');
